@@ -1,0 +1,15 @@
+name = "viralize-academy"
+main = "worker.js"
+compatibility_date = "2026-11-29"
+workers_dev = true
+keep_vars = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api", "/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "viralize-academy"
+database_id = "5b95fdb7-4836-48ef-9001-c80245d33a69"
