@@ -1,12 +1,4 @@
 
-
-
-
-
-
-
-
-
 /* Viralize Academy — complementos independentes. Não altera catálogo ou banco. */
 (() => {
   'use strict';
