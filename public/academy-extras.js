@@ -3,6 +3,10 @@
 
 
 
+
+
+
+
 /* Viralize Academy — complementos independentes. Não altera catálogo ou banco. */
 (() => {
   'use strict';
@@ -38,7 +42,9 @@
 #vaExtraDialog{--vax:#ffda00;width:min(840px,94vw);max-height:90vh;max-height:90dvh;padding:0;border:1px solid #383838;border-radius:16px;background:#181818;color:#fff;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 100px #000c;font-family:Arial,Helvetica,sans-serif}
 #vaExtraDialog::backdrop{background:#000b}
 #vaExtraDialog *{box-sizing:border-box}
-#vaExtraDialog .va-hero{position:relative;min-height:285px;display:flex;flex-direction:column;justify-content:flex-end;padding:38px 30px 28px;overflow:hidden;background:linear-gradient(90deg,#090909 5%,#090909d9 42%,#09090966),linear-gradient(0deg,#181818,transparent 65%),url('assets/hero.png') right center/cover no-repeat,#101010}
+#vaExtraDialog .va-hero{position:relative;min-height:285px;display:flex;flex-direction:column;justify-content:flex-end;padding:38px 30px 28px;overflow:hidden;background:linear-gradient(90deg,#090909 5%,#090909d9 42%,#09090966),linear-gradient(0deg,#181818,transparent 65%),var(--va-hero-image,url('assets/hero.png')) right center/cover no-repeat,#101010}
+#vaExtraDialog[data-va-mode="story"]{--va-hero-image:url('assets/historia-popup.png')}
+#vaExtraDialog[data-va-mode="diagnosis"]{--va-hero-image:url('assets/diagnostico-popup.png')}
 #vaExtraDialog .va-hero:after{content:'';position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--vax),transparent 75%);pointer-events:none}
 #vaExtraDialog .va-kicker{font-size:11px;letter-spacing:2.5px;font-weight:800;color:var(--vax);margin:0 0 15px;text-transform:uppercase}
 #vaExtraDialog .va-hero h2{font-size:clamp(30px,6vw,61px);line-height:1.01;letter-spacing:-.055em;margin:0;max-width:620px;overflow-wrap:break-word}
@@ -128,7 +134,7 @@
       setView(hero('Diagnóstico concluído','Seu plano<span>de ação.</span>','Recomendações baseadas nas suas respostas.')+`<div class="va-body"><div class="va-meta"><span class="va-free">✓ 6 de 6 respostas</span><span>• Resultado personalizado</span></div><h3>Por onde começar</h3><p>${esc(stage)}</p>${recs.map(r=>`<article class="va-result"><small>${esc(r.label)}</small><h4>${esc(r.title)}</h4><p>${esc(r.text)}</p></article>`).join('')}<div class="va-actions">${button('copy','Copiar meu plano')}${button('explore','Explorar a Academy',true)}${button('restart','Refazer diagnóstico',true)}</div><p class="va-note" role="status" id="vaExtraStatus"></p><p class="va-note">Este diagnóstico é educativo, baseado em regras e nas suas respostas. Não prevê faturamento nem substitui uma análise individual.</p></div>`);
     }
     function open(kind,trigger){
-      opener=trigger; mode=kind; step=-1; answers=[];
+      opener=trigger; mode=kind; dialog.dataset.vaMode=kind; step=-1; answers=[];
       if(kind==='story') story(); else preview();
       if(!dialog.open) dialog.showModal();
       dialog.scrollTop=0; view.querySelector('#vaExtraTitle')?.focus({preventScroll:true});
