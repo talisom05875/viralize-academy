@@ -228,7 +228,7 @@ function openDetail(id){
   active=c;
 
   let lessons=c.lessons||[];
-  let cover=url(c.cover)||url('assets/hero.svg');
+  let cover=url(c.cover)||url('assets/hero.png');
 
   $('detailBody').innerHTML=`
     <div class="detail-art">
