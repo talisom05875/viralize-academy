@@ -100,7 +100,7 @@ function tile(c){
   let p=pct(c);
 
   return `<button class="tile" data-item="${esc(c.id)}" aria-label="${esc(c.title)}">
-    <img loading="lazy" src="${esc(url(c.cover)||url('assets/hero.svg'))}" alt="">
+    <img loading="lazy" src="${esc(url(c.cover)||url('assets/hero.png'))}" alt="">
     <span class="tile-title">
       <span class="tile-type">${types[c.type]||''}</span>
       ${esc(c.title)}
