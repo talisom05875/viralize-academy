@@ -1,1 +1,128 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administração | Viralize Academy</title><link rel="stylesheet" href="style.css"><script src="catalog.js" defer></script><script src="admin.js" defer></script></head><body><header class="top"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="Viralize Academy"></a><a href="index.html">← Voltar à plataforma</a></header><main class="admin-main"><h1>Administração</h1><p id="message" class="hint">Verificando conexão...</p><section class="panel" id="loginPanel" hidden><h2>Acesso do administrador</h2><form id="adminLogin" class="form"><label for="secret">Senha administrativa</label><input id="secret" type="password" required autocomplete="current-password"><button class="primary">Entrar</button></form></section><section id="editor" hidden><div class="hero-buttons"><button class="primary" id="add">+ Novo conteúdo</button><button class="secondary" id="publish">Publicar alterações</button><button class="outline" id="export">Exportar catálogo</button><button class="outline" id="logout">Sair</button></div><p class="hint">Alterações só ficam públicas depois de publicar. Sem D1, exporte o catálogo e substitua public/catalog.js no GitHub.</p><div class="admin-grid"><section class="panel"><h2>Conteúdos</h2><div id="items"></div></section><section class="panel"><h2 id="formTitle">Novo conteúdo</h2><form id="itemForm" class="form"><label>Título</label><input name="title" required maxlength="120"><label>Categoria</label><select name="type"><option value="course">Curso</option><option value="ai">Inteligência artificial</option><option value="system">Sistema</option><option value="pdf">PDF</option></select><label>Descrição</label><textarea name="description" maxlength="1500"></textarea><label>Capa (URL HTTPS ou caminho assets/arquivo.svg)</label><input name="cover" placeholder="assets/link-bio.svg"><label><input name="isNew" type="checkbox"> Exibir selo Novidade</label><div id="linkFields" hidden><label>Link de acesso (HTTPS)</label><input name="url" type="url" placeholder="https://..."></div><div id="lessonFields"><h3>Aulas</h3><div id="lessons"></div><button type="button" class="secondary" id="addLesson">+ Adicionar aula</button></div><button class="primary" type="submit">Salvar conteúdo</button></form></section></div></section></main></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Administração | Viralize Academy</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="catalog.js" defer></script>
+  <script src="admin.js" defer></script>
+  <script src="academy-botoes.js" defer></script>
+</head>
+
+<body>
+
+  <header class="top">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.svg" alt="Viralize Academy">
+    </a>
+    <a href="index.html">← Voltar à plataforma</a>
+  </header>
+
+  <main class="admin-main">
+
+    <h1>Administração</h1>
+    <p id="message" class="hint">Verificando conexão...</p>
+
+    <section class="panel" id="loginPanel" hidden>
+
+      <h2>Acesso do administrador</h2>
+
+      <form id="adminLogin" class="form">
+
+        <label for="secret">Senha administrativa</label>
+
+        <input id="secret" type="password" required autocomplete="current-password">
+
+        <button class="primary">Entrar</button>
+
+      </form>
+
+    </section>
+
+    <section id="editor" hidden>
+
+      <div class="hero-buttons">
+
+        <button class="primary" id="add">+ Novo conteúdo</button>
+
+        <button class="secondary" id="publish">Publicar alterações</button>
+
+        <button class="outline" id="export">Exportar catálogo</button>
+
+        <button class="outline" id="logout">Sair</button>
+
+      </div>
+
+      <p class="hint">Alterações só ficam públicas depois de publicar. Sem D1, exporte o catálogo e substitua public/catalog.js no GitHub.</p>
+
+      <div class="admin-grid">
+
+        <section class="panel">
+
+          <h2>Conteúdos</h2>
+
+          <div id="items"></div>
+
+        </section>
+
+        <section class="panel">
+
+          <h2 id="formTitle">Novo conteúdo</h2>
+
+          <form id="itemForm" class="form">
+
+            <label>Título</label>
+            <input name="title" required maxlength="120">
+
+            <label>Categoria</label>
+
+            <select name="type">
+              <option value="course">Curso</option>
+              <option value="ai">Inteligência artificial</option>
+              <option value="system">Sistema</option>
+              <option value="pdf">PDF</option>
+            </select>
+
+            <label>Descrição</label>
+            <textarea name="description" maxlength="1500"></textarea>
+
+            <label>Capa (URL HTTPS ou caminho assets/arquivo.svg)</label>
+            <input name="cover" placeholder="assets/link-bio.svg">
+
+            <label>
+              <input name="isNew" type="checkbox"> Exibir selo Novidade
+            </label>
+
+            <div id="linkFields" hidden>
+
+              <label>Link de acesso (HTTPS)</label>
+              <input name="url" type="url" placeholder="https://...">
+
+            </div>
+
+            <div id="lessonFields">
+
+              <h3>Aulas</h3>
+
+              <div id="lessons"></div>
+
+              <button type="button" class="secondary" id="addLesson">+ Adicionar aula</button>
+
+            </div>
+
+            <button class="primary" type="submit">Salvar conteúdo</button>
+
+          </form>
+
+        </section>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
